@@ -1,9 +1,7 @@
-name: CMake
+name: Legacy upstream compatibility (manual)
 
 # Controls when the workflow will run
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
 jobs:

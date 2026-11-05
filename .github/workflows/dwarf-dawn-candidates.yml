@@ -1,0 +1,46 @@
+name: DwarfEngine pinned Dawn candidates (build only)
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Matching native configuration
+        type: choice
+        options: [Release, Debug]
+        default: Release
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-26.04
+            architecture: x86_64
+          - runner: windows-2022
+            architecture: x86_64
+          - runner: macos-15-intel
+            architecture: x86_64
+          - runner: macos-15
+            architecture: arm64
+    runs-on: ${{ matrix.runner }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '13.0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Linux build prerequisites
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y gcc-15 g++-15 libvulkan-dev libx11-dev libx11-xcb-dev libwayland-dev libxkbcommon-dev pkg-config
+      - name: Build candidate once
+        run: python tools/BuildDwarfDawn.py --build build-dawn --configuration ${{ inputs.configuration }} --architecture ${{ matrix.architecture }} --output artifacts --jobs 4
+      - name: Compile and run an independent native API consumer
+        run: python tools/TestDwarfDawn.py --artifacts artifacts
+      - name: Upload candidate archives and manifests (not a qualified release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dawn-${{ matrix.runner }}-${{ inputs.configuration }}
+          path: artifacts/*
+          retention-days: 30

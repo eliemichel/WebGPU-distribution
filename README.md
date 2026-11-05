@@ -1,3 +1,7 @@
+> **DwarfEngine maintained distribution:** see [README-DwarfEngine.md](README-DwarfEngine.md)
+> for the pinned modern Dawn binary packages, release workflow and platform scope.
+> Upstream integration/history and notices are retained below.
+
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/eliemichel/LearnWebGPU/main/images/webgpu-dark.svg">
