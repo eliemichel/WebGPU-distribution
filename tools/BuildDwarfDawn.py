@@ -2,7 +2,7 @@
 import argparse, gzip, hashlib, json, os, platform, re, shutil, subprocess, tarfile, tempfile
 from pathlib import Path
 REVISION='874000768be3a2846d116820bd436e6fbce60bdc'
-RELEASE='dwarfengine-dawn-87400076-v1'
+RELEASE='dwarfengine-dawn-87400076-v2'
 ROOT=Path(__file__).resolve().parents[1]
 def digest(p):
  h=hashlib.sha256()
@@ -41,7 +41,7 @@ if a.distribution_only:
    src=ROOT/name
    if src.is_dir():shutil.copytree(src,stage/name,ignore=shutil.ignore_patterns('__pycache__'))
    else:shutil.copyfile(src,stage/name)
-  dest=out/'DwarfEngine-WebGPU-distribution-v1.tar.gz';archive(stage,dest)
+  dest=out/'DwarfEngine-WebGPU-distribution-v2.tar.gz';archive(stage,dest)
  print(json.dumps({'archive':str(dest),'sha256':digest(dest)},indent=2));raise SystemExit(0)
 if a.jobs<1:raise SystemExit('--jobs must be positive')
 if a.from_engine_build:

@@ -1,7 +1,7 @@
 # DwarfEngine's pinned native Dawn distribution. No compiler or platform substitution.
 include("${CMAKE_CURRENT_LIST_DIR}/DwarfFetchArchive.cmake")
 set(DWARFENGINE_DAWN_REVISION "874000768be3a2846d116820bd436e6fbce60bdc")
-set(DWARFENGINE_DAWN_RELEASE "dwarfengine-dawn-87400076-v1")
+set(DWARFENGINE_DAWN_RELEASE "dwarfengine-dawn-87400076-v2")
 if(CMAKE_CROSSCOMPILING)
   message(FATAL_ERROR "Prebuilt cross compilation is not qualified; use an explicit target toolchain/source build")
 endif()

@@ -2,6 +2,11 @@
   "schema": 1,
   "packages": [
     {
+      "key": "Linux-x86_64-GNU-15.2.0-Debug",
+      "archive": "Dawn-87400076-Linux-x86_64-GNU-15.2.0-Debug.tar.gz",
+      "sha256": "b92dc0f92adc9f0d3c2521d35cf22a82c1ae0fea148af5ba93043d174a0336f6"
+    },
+    {
       "key": "Linux-x86_64-GNU-15.2.0-Release",
       "archive": "Dawn-87400076-Linux-x86_64-GNU-15.2.0-Release.tar.gz",
       "sha256": "64fcad4b631d515b0ea2e58e7914e611a5b70a9cbeac09d5896e5213393330a2"

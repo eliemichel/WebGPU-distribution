@@ -7,7 +7,7 @@ substitutes a different compiler/configuration. The legacy upstream entry points
 are retained separately and are not DwarfEngine's qualified path.
 
 Pinned revision: `874000768be3a2846d116820bd436e6fbce60bdc`.
-Release: `dwarfengine-dawn-87400076-v1` (immutable once published).
+Release: `dwarfengine-dawn-87400076-v2` (immutable once published).
 
 Authors build once using Python3/CMake and the native platform toolchain:
 
@@ -68,3 +68,18 @@ folder, retain their matching compiler versions, validate on the target OS/devic
 then run `tools/CollectDwarfDawn.py --artifacts artifacts --catalog dawn/packages.json`.
 Only qualified entries should be advertised by a release. Use a new immutable
 release name and update the matching engine wrapper hash for a changed catalog.
+
+## v2 Linux Debug addition
+
+The v2 catalog adds Linux x86_64 GNU 15.2.0 Debug alongside the byte-identical
+v1 Release archive. The Debug package records the pinned Dawn revision in its
+generated version header using an explicit upstream generator version-file input;
+the earlier Release package retains its original recorded generated version.
+Both archives are checksum-pinned independently. Debug and Release remain separate
+profiles and must not be substituted for each other.
+
+The Debug candidate passed archive/file-integrity checks and a native C++ consumer
+compile, link and execution. This does not qualify DwarfEngine Debug runtime/plugin
+packaging, GPU/VG behavior, Windows/macOS, or wgpu-native parity. The existing legacy
+wgpu-native files remain in the wrapper; this release adds no newly qualified
+wgpu-native package. Build outputs remain release assets, never Git source files.
